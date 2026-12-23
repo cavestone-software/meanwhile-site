@@ -1,0 +1,67 @@
+name: Deploy
+
+# Publishes this site to usemeanwhile.co.uk on our web server (infra repo,
+# tofu/static.tf) on every push to main. Linux only, well under a minute.
+#
+# The production environment (main only) holds DEPLOY_SSH_KEY. The server lets
+# that key upload into this site's own directory and publish it, nothing else.
+# The repo variables come from the infra repo too.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: production
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up the deploy key
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ vars.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -d -m 0700 "$RUNNER_TEMP/ssh"
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$RUNNER_TEMP/ssh/key"
+          chmod 0600 "$RUNNER_TEMP/ssh/key"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$RUNNER_TEMP/ssh/known_hosts"
+          echo "SSH_CMD=ssh -i $RUNNER_TEMP/ssh/key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$RUNNER_TEMP/ssh/known_hosts" >> "$GITHUB_ENV"
+
+      # The site's files only. The server roots this key's rsync at the site's
+      # incoming directory, so "./" is that.
+      - name: Upload
+        env:
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ vars.DEPLOY_USER }}
+        run: >
+          rsync -r --delete
+          --exclude .git --exclude .github --exclude README.md --exclude CNAME --exclude .nojekyll
+          -e "$SSH_CMD" ./ "$DEPLOY_USER@$DEPLOY_HOST:./"
+
+      - name: Publish
+        env:
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ vars.DEPLOY_USER }}
+          DEPLOY_SITE: ${{ vars.DEPLOY_SITE }}
+        run: $SSH_CMD "$DEPLOY_USER@$DEPLOY_HOST" deploy "$DEPLOY_SITE"
+
+      - name: Check it from outside
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          curl -fsS --retry 5 --retry-delay 3 -o /dev/null "$SITE_URL/"
+          echo "Published $GITHUB_SHA to $SITE_URL" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Remove the deploy key
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/ssh"
