@@ -42,36 +42,39 @@
 </blockquote>
 <p><strong>Who gets what.</strong> Everything in the first paragraph goes to Anthropic through our server, except its last sentence, which goes to our server only (see "Checking your subscription and your device").</p>
 <p>Like any app connecting to the internet, each request also carries your IP address and a standard header naming the app, its build number and the version of iOS's network software. Our server doesn't log either.</p>
-<p><strong>Where it goes:</strong> from your iPhone, through our network provider (Cloudflare) and our server, to Anthropic, which works out the changes you asked for and replies. It's encrypted in transit. Our server passes it on without storing it, and sends Anthropic no identifier: no account key, no user ID and no device details. Nothing changes in your planner until you confirm it on your iPhone.</p>
+<p><strong>Where it goes:</strong> from your iPhone, through our network provider (Cloudflare) and our server, to Anthropic, which works out the changes you asked for and replies. It's encrypted in transit. Our server passes it on without storing it. It sends Anthropic no account key, user ID or device details. The only identifier in what it sends is a random ID made up for that conversation session, with a check value, which can't be traced back to you. Nothing changes in your planner until you confirm it on your iPhone.</p>
 <p><strong>Why, and on what basis:</strong> to provide the conversation you asked for. The legal basis is your consent.</p>
 <p><strong>Turning it off:</strong> in Settings, at any time. From then on, nothing more is sent. Turning it off doesn't change anything else in the app; the offline voice review, typing and everything else keep working.</p>
 <h2>Checking your subscription and your device</h2>
-<p>To decide whether you can use the conversation, our server checks two things. Neither includes any planner content.</p>
+<p>Our server checks two things whenever the app uses the conversation, and whenever it registers, changes, checks or deletes a UK subscriber's notice email address (whether or not the conversation is on). Neither check includes any planner content.</p>
 <ul>
-<li><strong>Your subscription.</strong> The app sends the signed App Store purchase record from your iPhone and, when there is one, Apple's signed renewal information, which lets a billing grace period work. Apple also sends our server notices about the subscription, such as renewals, refunds and expiry.</li>
+<li><strong>Your subscription.</strong> The app sends the signed App Store purchase record from your iPhone and, when there is one, Apple's signed renewal information. That tells us the renewal price, whether the subscription will renew, and any billing grace period. Apple also sends our server notices about the subscription, such as renewals, refunds and expiry.</li>
 <li><strong>That the request comes from the real app on a real iPhone.</strong> This uses Apple's App Attest. The app sends an App Attest key ID with an attestation or assertion. Our server keeps your iPhone's App Attest public key and a counter, under that key ID.</li>
 </ul>
+<p><strong>Before you subscribe in the UK,</strong> the request for the full terms (see "Subscription notice emails") carries the device check too, along with your email address, the plan you chose, whether it includes a free trial, and the App Store country.</p>
 <p><strong>Legal basis:</strong></p>
 <ul>
-<li>the subscription check is needed to provide what you've paid for (our contract with you);</li>
-<li>the device check is in our legitimate interest in stopping abuse of a paid service that costs us money per use.</li>
+<li>the subscription check is needed to provide what you've paid for (our contract with you) and, for UK notice emails, to meet our legal obligation to send them;</li>
+<li>sending the full terms before you subscribe is a step you ask for before entering a contract, and a legal obligation;</li>
+<li>the device check, and the counting of requests described below, are in our legitimate interest in stopping abuse of a paid service that costs us money per use, and of an email service that could otherwise be misused to send email to other people.</li>
 </ul>
 <h2>Subscription notice emails (UK subscribers only)</h2>
-<p>If you subscribe on the UK App Store, UK law requires us to send you certain subscription notices "in writing on a durable medium", such as email. Apple doesn't send these for us, so the app asks for your email address before you subscribe, and emails you the full terms before Apple's purchase screen opens. If that email can't be sent at that moment, you can still subscribe, and we send it straight after.</p>
+<p>If you subscribe on the UK App Store, UK law requires us to send you certain subscription notices "in writing on a durable medium", such as email. Apple doesn't send these for us, so the app asks for your email address before you subscribe, and emails you the full terms of the subscription before Apple's purchase screen opens. If that email can't be sent at that moment, you can still subscribe, and we send it straight after.</p>
 <ul>
 <li>
 <p><strong>What we send:</strong></p>
 <ul>
-<li>a welcome email with the key terms of your subscription;</li>
-<li>a reminder 3 days before your free trial ends;</li>
-<li>reminders before renewals: 30 and 7 days before each yearly renewal, or every 6 months on the monthly plan;</li>
-<li>a notice of your 14-day right to cancel after your first payment and after each yearly renewal;</li>
-<li>confirmation within 24 hours if you cancel.</li>
+<li>the full terms of your subscription, before you subscribe (or straight after, as above), and again to your new address if you change it;</li>
+<li>reminders before your free trial ends: 3 days before, and on the yearly plan also 7 days before. If you subscribe with less time left than that, the reminder goes straight away;</li>
+<li>reminders before renewals: 30 and 7 days before each yearly renewal, or, on the monthly plan, 7 days before the payment at the end of each 6 months of payments;</li>
+<li>a notice of your 14-day right to cancel, after your first payment following the free trial and after each yearly renewal;</li>
+<li>confirmation that your subscription has ended or will end, within 24 hours of you cancelling or turning off renewal, or of Apple refunding or revoking it;</li>
+<li>if you cancel in a cancellation period and Apple hasn't refunded you, our offer to pay your refund by bank transfer (see "Refunds by bank transfer").</li>
 </ul>
 <p>Nothing else: no marketing.</p>
 </li>
 <li>
-<p><strong>Legal basis:</strong> these notices are a legal obligation.</p>
+<p><strong>Legal basis:</strong> these notices, and the refund offer, are a legal obligation.</p>
 </li>
 <li><strong>What we keep:</strong><ul>
 <li>your email address, encrypted on our server and tied to the scrambled account key;</li>
@@ -86,9 +89,9 @@
 </ul>
 </li>
 <li><strong>Who sends them:</strong> our email service, Resend, which receives your address and the notice. Resend keeps a copy of each notice email, meaning your address, your plan, the price and the dates, along with its sending logs, in the US for 30 days. We can't shorten that or delete a single email earlier through our account. We don't use open or click tracking, and Resend's AI features are never used for these emails.</li>
-<li><strong>Changing or deleting it:</strong> you can change your address in Settings › Subscription. Delete all data in the app deletes it from our server as well. Without an address we can't send these notices, and your subscription continues until you cancel it with Apple.</li>
+<li><strong>Changing or deleting it:</strong> you can change your address in Settings › Subscription. Delete all data in the app deletes it from our server as well, whether or not you're still subscribed, and so does an address you entered without going on to subscribe. Without an address we can't send these notices, and your subscription continues until you cancel it with Apple.</li>
 </ul>
-<p>Subscriptions bought on other App Stores aren't asked for an email address.</p>
+<p>Subscriptions bought on other App Stores aren't asked for an email address. If the app can't tell which country's App Store you're using, it may ask anyway. If your purchase then turns out not to be from the UK App Store, we delete the address as soon as we've checked the purchase, or within 7 days if you don't subscribe.</p>
 <h2>What our server keeps, and for how long</h2>
 <p>This list is word for word what the app's consent screen shows under "What our server keeps":</p>
 <blockquote>
@@ -117,18 +120,57 @@
 <ul>
 <li>records of the changes the conversation proposed: fingerprints only, no content, kept for 24 hours;</li>
 <li>permissions to continue a reply: fingerprints only, kept for 30 minutes;</li>
-<li>device-check challenges: random values, held in memory only, for 5 minutes;</li>
-<li>the times of your recent turns, for the rate limit: held in memory only, for 1 minute.</li>
+<li>device-check challenges: random values, held in memory only and usable for 5 minutes;</li>
+<li>the times of your recent turns, for the rate limit: held in memory only and counted for 1 minute.</li>
 </ul>
 <p>Session tokens aren't stored by our server; the app holds each one for 15 minutes.</p>
 </li>
 <li>
-<p><strong>Service logs.</strong> They hold the event, the address requested within our service, whether it worked, the scrambled key, an error code, and counts of usage, cost and time taken. They never contain what you said, your tasks, your notes or calendar details. Our server doesn't log your IP address. Logs are kept as daily files, so a line can be deleted up to a day after its 30 days.</p>
+<p><strong>Service logs.</strong> They hold things such as the event, the address requested within our service, whether it worked and its status code, the scrambled key, an error code, the kind of notice or Apple notification, why a reply stopped, the time, and counts of usage, cost and time taken. They never contain what you said, your tasks, your notes or calendar details. Our server doesn't log your IP address. Logs are kept as daily files, so a line can be deleted up to a day after its 30 days.</p>
 </li>
 <li><strong>Monthly totals.</strong> They cover how many people and devices used the conversation, the number of turns, total cost, the days the limit was reached, and spending bands. For a month with fewer than 5 people, only the count is kept.</li>
 <li><strong>Clean-up.</strong> A clean-up runs every hour, so the live copy of each record is deleted within about an hour of the end of its period.</li>
 <li><strong>Backups.</strong> Our host, Hetzner, backs our server up once a day and keeps the last 7 backups, so each lasts about 7 days. They're stored in another Hetzner data centre in Nuremberg, and they're deleted if the server is deleted. A deleted record or log line can therefore stay in a backup for up to 7 days after its period, until that backup is replaced. We keep backups to recover the service if the server fails, and never use them for anything else.</li>
 </ul>
+<p><strong>Other records, for UK notice emails and refunds.</strong> These aren't on the consent screen, because they're not about the conversation:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>Kept for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Your email address, encrypted</td>
+<td>Until 30 days after your subscription ends, or until you delete it</td>
+</tr>
+<tr>
+<td>The notice schedule for your subscription: payment dates, prices, when a cancellation period starts, and when you cancelled</td>
+<td>Deleted with your email address</td>
+</tr>
+<tr>
+<td>Notice emails waiting to be sent, with your plan, price and dates</td>
+<td>Until sent, about 25 hours at most</td>
+</tr>
+<tr>
+<td>Records of notice emails we sent: type, version, time and the email service's message ID, with no address and no content</td>
+<td>6 years after your subscription ends</td>
+</tr>
+<tr>
+<td>Refund records: the amount and currency, and when you cancelled, agreed to a bank transfer, were paid, or were refunded by Apple</td>
+<td>2 years after you cancel</td>
+</tr>
+<tr>
+<td>If you entered your email address but didn't subscribe: the address (encrypted), a scrambled form of it, and your iPhone's App Attest key ID</td>
+<td>7 days at most</td>
+</tr>
+<tr>
+<td>Daily counters to stop abuse: address changes per subscription, and requests per device, per scrambled email address and per scrambled IP address</td>
+<td>The day they're for</td>
+</tr>
+</tbody>
+</table></div>
 <h2>Who else handles your data</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -152,12 +194,22 @@
 <tr>
 <td><strong>Hetzner</strong></td>
 <td>Hosts our server in Nuremberg, Germany</td>
-<td>Everything sent to our server passes through it, including conversation text, which is held in memory only while it's passed on. We store only the records in the retention table and the service logs on it, plus Hetzner's backups of them</td>
+<td>Everything sent to our server passes through it, including conversation text, which is held in memory only while it's passed on. We store only the records listed above and the service logs on it, plus Hetzner's backups of them</td>
 </tr>
 <tr>
 <td><strong>Resend</strong></td>
 <td>Sends the subscription notice emails to UK subscribers</td>
 <td>Your email address and the notice (plan, price and dates), for UK subscribers only. Resend keeps them in the US for 30 days</td>
+</tr>
+<tr>
+<td><strong>Cloudflare Email Routing</strong></td>
+<td>Forwards email sent to <a href="mailto:privacy@usemeanwhile.co.uk">privacy@usemeanwhile.co.uk</a> and <a href="mailto:support@usemeanwhile.co.uk">support@usemeanwhile.co.uk</a> to our mailbox</td>
+<td>The emails you send us, as they pass through</td>
+</tr>
+<tr>
+<td><strong>Our email mailbox provider</strong></td>
+<td>Stores the emails you send us, and our replies</td>
+<td>Your email address, your messages and anything in them, such as bank details for a refund</td>
 </tr>
 <tr>
 <td><strong>Apple</strong></td>
@@ -171,11 +223,13 @@
 <p><strong>What we don't use:</strong> the app contains no advertising, analytics or crash-reporting code from anyone else, and we don't sell or share data for advertising.</p>
 <h2>Data processed outside the UK</h2>
 <ul>
-<li><strong>Anthropic</strong> may process conversation text in the US, Europe, Asia or Australia, and stores data in the US. Its data processing terms include the UK's International Data Transfer Addendum.</li>
-<li><strong>Cloudflare</strong> runs a global network, so traffic can be handled outside the UK. Its data processing addendum is part of our agreement with Cloudflare. It covers transfers from the UK with the EU's standard contractual clauses plus the UK's International Data Transfer Addendum. Cloudflare also states that it complies with the EU–US Data Privacy Framework, including its UK Extension.</li>
-<li><strong>Resend</strong> stores email addresses and notices in the US. Its data processing addendum covers transfers from the UK with the EU's standard contractual clauses plus the UK's International Data Transfer Addendum. Resend also states that it complies with the EU–US Data Privacy Framework, including its UK Extension.</li>
+<li><strong>Anthropic</strong> may process conversation text in the US, Europe, Asia or Australia, and stores data in the US. The safeguard is the EU's standard contractual clauses with the UK's International Data Transfer Addendum, in Anthropic's data processing addendum: <a href="https://www.anthropic.com/legal/data-processing-addendum">https://www.anthropic.com/legal/data-processing-addendum</a></li>
+<li><strong>Cloudflare</strong> runs a global network, so traffic, including email to our addresses, can be handled outside the UK. Transfers to Cloudflare in the US rely on the UK Extension to the EU–US Data Privacy Framework, which UK law recognises as adequate (the UK–US "data bridge", SI 2023/1028). If that ever stops applying, the standard contractual clauses with the UK Addendum in Cloudflare's data processing addendum apply instead: <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">https://www.cloudflare.com/cloudflare-customer-dpa/</a></li>
+<li><strong>Resend</strong> stores email addresses and notices in the US. Transfers rely on the same UK–US data bridge. The Data Privacy Framework list shows Resend's certification as active, with its re-certification under review. If it lapses, the standard contractual clauses with the UK Addendum in Resend's data processing addendum apply instead.</li>
 <li><strong>Hetzner</strong> keeps our server, its logs and its backups in Nuremberg, Germany. The UK recognises the EU as giving adequate protection for personal data.</li>
+<li><strong>Our email mailbox provider</strong> may store emails outside the UK, under safeguards in its own terms.</li>
 </ul>
+<p>To get a copy of any of these safeguards, write to <a href="mailto:privacy@usemeanwhile.co.uk">privacy@usemeanwhile.co.uk</a>.</p>
 <h2>Your rights</h2>
 <p>You have the right to:</p>
 <ul>
@@ -189,11 +243,12 @@
 <p><strong>How to use them:</strong></p>
 <ul>
 <li><strong>On your iPhone.</strong> Almost everything is on your iPhone, under your control. You can back it up, change it or delete it in the app, including deleting everything, whether or not you're subscribed.</li>
+<li><strong>Delete all data.</strong> In the app, Delete all data also deletes your email address and notice schedule from our server, whether or not you're still subscribed, and an address you entered without subscribing. The records listed under "Kept, even on request" below stay.</li>
 <li><strong>On our server.</strong> We don't know your name or Apple ID, and we have your email address only if you subscribed in the UK. To ask about records on our server, email us your subscription reference, its original transaction ID, which the app shows in Settings › Subscription › Your subscription reference. We'll tell you which kinds of record we hold under it, and how many. If you ask us to delete them:<ul>
-<li><strong>Deleted:</strong> your billing grace period, records of the changes the conversation proposed, permissions to continue a reply, and Apple's subscription notices other than refund, revocation and expiry records; and, for UK subscribers, your email address and any notice emails not yet sent.</li>
+<li><strong>Deleted:</strong> your billing grace period, records of the changes the conversation proposed, permissions to continue a reply, and Apple's subscription notices other than refund, revocation and expiry records; and, for UK subscribers, your email address, your notice schedule and any notice emails not yet sent.</li>
 <li><strong>Unlinked:</strong> your usage and daily-limit records are moved to a new random key that isn't linked to you. They still count towards our spending limits and monthly totals, but can no longer be traced to you.</li>
-<li><strong>Kept, even on request:</strong> refund, revocation and expiry records, until their usual period ends. Without them, a refunded purchase could turn the conversation back on. For UK subscribers, we also keep the records of notice emails we sent, still linked to your subscription, for their usual 6 years. They hold no address and no content, and they're how we could show we sent a notice the law requires, if there were ever a legal claim.</li>
-<li><strong>Can't be targeted:</strong> your iPhone's App Attest key, which isn't linked to your subscription (deleted 90 days after last use); individual log lines (deleted after 30 days); our server's backups, which keep deleted records for up to 7 more days; copies of notice emails held by our email service, Resend, for up to 30 days; and, for a minute, the times of your recent turns in the running server's memory (for the rate limit).</li>
+<li><strong>Kept, even on request:</strong> refund, revocation and expiry records, until their usual period ends. Without them, a refunded purchase could turn the conversation back on. For UK subscribers, we also keep, still linked to your subscription, the records of notice emails we sent, for their usual 6 years, and any refund records, for their usual 2 years. They hold no address and no message content, and they're how we could show we met our legal duties, if there were ever a legal claim.</li>
+<li><strong>Can't be targeted:</strong> your iPhone's App Attest key, which isn't linked to your subscription (deleted 90 days after last use); daily counters (gone after the day); individual log lines (deleted after 30 days); our server's backups, which keep deleted records for up to 7 more days; copies of notice emails held by our email service, Resend, for up to 30 days; and, for a minute, the times of your recent turns in the running server's memory (for the rate limit).</li>
 <li><strong>New use:</strong> if you keep using the conversation afterwards, new records are made and kept on the same timetable.</li>
 </ul>
 </li>
